@@ -37,6 +37,32 @@ public struct DisplayInfo: Identifiable, Equatable, Codable {
     }
 
     public var displayLabel: String {
-        [vendorName, modelName].compactMap { $0 }.joined(separator: " ")
+        let vendor = Self.normalizedComponent(vendorName)
+        let model = Self.normalizedComponent(modelName)
+        if let vendor, let model { return "\(vendor) \(model)" }
+        if let vendor { return vendor }
+        if let model { return model }
+        return Self.normalizedComponent(currentName) ?? "Display"
+    }
+
+    public static func stableDisplayLabel(
+        vendorName: String?,
+        modelName: String?,
+        currentName: String
+    ) -> String {
+        let vendor = normalizedComponent(vendorName)
+        let model = normalizedComponent(modelName)
+        if let vendor, let model { return "\(vendor) \(model)" }
+        if let vendor { return vendor }
+        if let model { return model }
+        return normalizedComponent(currentName) ?? "Display"
+    }
+
+    static func normalizedComponent(_ value: String?) -> String? {
+        guard let value else { return nil }
+        let collapsed = value
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return collapsed.isEmpty ? nil : collapsed
     }
 }
