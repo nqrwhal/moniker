@@ -1,0 +1,719 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A0000010000000000000001 /* MonikerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000001 /* MonikerCore.swift */; };
+		1A0000010000000000000002 /* MonikerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000002 /* MonikerApp.swift */; };
+		1A0000010000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000003 /* ContentView.swift */; };
+		1A0000010000000000000004 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000004 /* main.swift */; };
+		1A0000010000000000000005 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000005 /* main.swift */; };
+		1A0000010000000000000006 /* MonikerCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000006 /* MonikerCoreTests.swift */; };
+		1A0000010000000000000007 /* MonikerCLITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000007 /* MonikerCLITests.swift */; };
+		1A0000010000000000000008 /* MonikerAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000008 /* MonikerAppTests.swift */; };
+		1A0000010000000000000009 /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
+		1A000001000000000000000A /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
+		1A000001000000000000000B /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A0000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4A0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A0000010000000000000001;
+			remoteInfo = MonikerCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8A0000010000000000000001 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		2A0000010000000000000001 /* MonikerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerCore/MonikerCore.swift; sourceTree = "<group>"; };
+		2A0000010000000000000002 /* MonikerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerApp/MonikerApp.swift; sourceTree = "<group>"; };
+		2A0000010000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerApp/ContentView.swift; sourceTree = "<group>"; };
+		2A0000010000000000000004 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerCLI/main.swift; sourceTree = "<group>"; };
+		2A0000010000000000000005 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerHelper/main.swift; sourceTree = "<group>"; };
+		2A0000010000000000000006 /* MonikerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerCoreTests/MonikerCoreTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000007 /* MonikerCLITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerCLITests/MonikerCLITests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000008 /* MonikerAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerAppTests/MonikerAppTests.swift; sourceTree = "<group>"; };
+		3A0000010000000000000001 /* MonikerCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MonikerCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000002 /* Moniker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Moniker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000003 /* moniker */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = moniker; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000004 /* MonikerHelper */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = MonikerHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000005 /* MonikerCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = MonikerCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000006 /* MonikerCLITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = MonikerCLITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A0000010000000000000007 /* MonikerAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = MonikerAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7A0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0000010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000009 /* MonikerCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0000010000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A000001000000000000000A /* MonikerCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0000010000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A000001000000000000000B /* MonikerCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4A0000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 9A0000010000000000000001 /* Build configuration list for PBXProject */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4A0000010000000000000002 /* Root */;
+			productRefGroup = 4A0000010000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A0000010000000000000001 /* MonikerCore */,
+				6A0000010000000000000002 /* Moniker */,
+				6A0000010000000000000003 /* moniker */,
+				6A0000010000000000000004 /* MonikerHelper */,
+				6A0000010000000000000005 /* MonikerCoreTests */,
+				6A0000010000000000000006 /* MonikerCLITests */,
+				6A0000010000000000000007 /* MonikerAppTests */,
+			);
+		};
+		4A0000010000000000000002 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				4A0000010000000000000004 /* Sources */,
+				4A0000010000000000000005 /* Tests */,
+				4A0000010000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3A0000010000000000000001 /* MonikerCore.framework */,
+				3A0000010000000000000002 /* Moniker.app */,
+				3A0000010000000000000003 /* moniker */,
+				3A0000010000000000000004 /* MonikerHelper */,
+				3A0000010000000000000005 /* MonikerCoreTests.xctest */,
+				3A0000010000000000000006 /* MonikerCLITests.xctest */,
+				3A0000010000000000000007 /* MonikerAppTests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000004 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4A0000010000000000000006 /* MonikerCore */,
+				4A0000010000000000000007 /* MonikerApp */,
+				4A0000010000000000000008 /* MonikerCLI */,
+				4A0000010000000000000009 /* MonikerHelper */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000005 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4A000001000000000000000A /* MonikerCoreTests */,
+				4A000001000000000000000B /* MonikerCLITests */,
+				4A000001000000000000000C /* MonikerAppTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000006 /* MonikerCore */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000001 /* MonikerCore.swift */);
+			path = MonikerCore;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000007 /* MonikerApp */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000010000000000000002 /* MonikerApp.swift */,
+				2A0000010000000000000003 /* ContentView.swift */,
+			);
+			path = MonikerApp;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000008 /* MonikerCLI */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000004 /* main.swift */);
+			path = MonikerCLI;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000009 /* MonikerHelper */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000005 /* main.swift */);
+			path = MonikerHelper;
+			sourceTree = "<group>";
+		};
+		4A000001000000000000000A /* MonikerCoreTests */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000006 /* MonikerCoreTests.swift */);
+			path = MonikerCoreTests;
+			sourceTree = "<group>";
+		};
+		4A000001000000000000000B /* MonikerCLITests */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000007 /* MonikerCLITests.swift */);
+			path = MonikerCLITests;
+			sourceTree = "<group>";
+		};
+		4A000001000000000000000C /* MonikerAppTests */ = {
+			isa = PBXGroup;
+			children = (2A0000010000000000000008 /* MonikerAppTests.swift */);
+			path = MonikerAppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6A0000010000000000000001 /* MonikerCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000002 /* Build configuration list for PBXNativeTarget "MonikerCore" */;
+			buildPhases = (
+				7A0000010000000000000001 /* Frameworks */,
+				8A0000020000000000000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MonikerCore;
+			productName = MonikerCore;
+			productReference = 3A0000010000000000000001 /* MonikerCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		6A0000010000000000000002 /* Moniker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000003 /* Build configuration list for PBXNativeTarget "Moniker" */;
+			buildPhases = (
+				7A0000010000000000000002 /* Frameworks */,
+				8A0000020000000000000002 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000001 /* PBXTargetDependency */,
+			);
+			name = Moniker;
+			productName = Moniker;
+			productReference = 3A0000010000000000000002 /* Moniker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6A0000010000000000000003 /* moniker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000004 /* Build configuration list for PBXNativeTarget "moniker" */;
+			buildPhases = (
+				7A0000010000000000000003 /* Frameworks */,
+				8A0000020000000000000003 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000002 /* PBXTargetDependency */,
+			);
+			name = moniker;
+			productName = moniker;
+			productReference = 3A0000010000000000000003 /* moniker */;
+			productType = "com.apple.product-type.tool";
+		};
+		6A0000010000000000000004 /* MonikerHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000005 /* Build configuration list for PBXNativeTarget "MonikerHelper" */;
+			buildPhases = (
+				7A0000010000000000000004 /* Frameworks */,
+				8A0000020000000000000004 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000003 /* PBXTargetDependency */,
+			);
+			name = MonikerHelper;
+			productName = MonikerHelper;
+			productReference = 3A0000010000000000000004 /* MonikerHelper */;
+			productType = "com.apple.product-type.tool";
+		};
+		6A0000010000000000000005 /* MonikerCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000006 /* Build configuration list for PBXNativeTarget "MonikerCoreTests" */;
+			buildPhases = (
+				7A0000010000000000000005 /* Frameworks */,
+				8A0000020000000000000005 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000004 /* PBXTargetDependency */,
+			);
+			name = MonikerCoreTests;
+			productName = MonikerCoreTests;
+			productReference = 3A0000010000000000000005 /* MonikerCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6A0000010000000000000006 /* MonikerCLITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000007 /* Build configuration list for PBXNativeTarget "MonikerCLITests" */;
+			buildPhases = (
+				7A0000010000000000000006 /* Frameworks */,
+				8A0000020000000000000006 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000005 /* PBXTargetDependency */,
+			);
+			name = MonikerCLITests;
+			productName = MonikerCLITests;
+			productReference = 3A0000010000000000000006 /* MonikerCLITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6A0000010000000000000007 /* MonikerAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0000010000000000000008 /* Build configuration list for PBXNativeTarget "MonikerAppTests" */;
+			buildPhases = (
+				7A0000010000000000000007 /* Frameworks */,
+				8A0000020000000000000007 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0000020000000000000006 /* PBXTargetDependency */,
+			);
+			name = MonikerAppTests;
+			productName = MonikerAppTests;
+			productReference = 3A0000010000000000000007 /* MonikerAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8A0000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8A0000030000000000000001 /* Build Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/scripts/build.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8A0000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000001 /* MonikerCore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000002 /* MonikerApp.swift in Sources */,
+				1A0000010000000000000003 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000004 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000005 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000006 /* MonikerCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000007 /* MonikerCLITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000020000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000008 /* MonikerAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A0000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		5A0000020000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		5A0000020000000000000003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		5A0000020000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		5A0000020000000000000005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		5A0000020000000000000006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A0000010000000000000001 /* MonikerCore */;
+			targetProxy = 5A0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9A0000020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleName = Moniker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
+				PRODUCT_NAME = Moniker;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleName = Moniker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
+				PRODUCT_NAME = Moniker;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
+				PRODUCT_NAME = moniker;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
+				PRODUCT_NAME = moniker;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.helper;
+				PRODUCT_NAME = MonikerHelper;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.helper;
+				PRODUCT_NAME = MonikerHelper;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core.tests;
+				PRODUCT_NAME = MonikerCoreTests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core.tests;
+				PRODUCT_NAME = MonikerCoreTests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli.tests;
+				PRODUCT_NAME = MonikerCLITests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli.tests;
+				PRODUCT_NAME = MonikerCLITests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000020000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app.tests;
+				PRODUCT_NAME = MonikerAppTests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A0000020000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app.tests;
+				PRODUCT_NAME = MonikerAppTests;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9A0000010000000000000001 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000001 /* Debug */,
+				9A0000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000002 /* Build configuration list for PBXNativeTarget "MonikerCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000001 /* Debug */,
+				9A0000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000003 /* Build configuration list for PBXNativeTarget "Moniker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000003 /* Debug */,
+				9A0000020000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000004 /* Build configuration list for PBXNativeTarget "moniker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000005 /* Debug */,
+				9A0000020000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000005 /* Build configuration list for PBXNativeTarget "MonikerHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000007 /* Debug */,
+				9A0000020000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000006 /* Build configuration list for PBXNativeTarget "MonikerCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000009 /* Debug */,
+				9A0000020000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000007 /* Build configuration list for PBXNativeTarget "MonikerCLITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000011 /* Debug */,
+				9A0000020000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A0000010000000000000008 /* Build configuration list for PBXNativeTarget "MonikerAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A0000020000000000000013 /* Debug */,
+				9A0000020000000000000014 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+/* End XCConfigurationList section */
+	};
+	rootObject = 4A0000010000000000000001 /* Project object */;
+}
