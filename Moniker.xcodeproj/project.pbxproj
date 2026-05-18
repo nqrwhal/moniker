@@ -16,6 +16,13 @@
 		1A0000010000000000000017 /* DisplayDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000017 /* DisplayDescriptor.swift */; };
 		1A0000010000000000000018 /* DisplayMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000018 /* DisplayMetadata.swift */; };
 		1A0000010000000000000019 /* DisplayEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000019 /* DisplayEnumerator.swift */; };
+		1A000001000000000000001B /* HelperRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001B /* HelperRequest.swift */; };
+		1A000001000000000000001C /* HelperResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001C /* HelperResponse.swift */; };
+		1A000001000000000000001D /* HelperClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001D /* HelperClient.swift */; };
+		1A000001000000000000001E /* HelperInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001E /* HelperInstaller.swift */; };
+		1A000001000000000000001F /* MonikerHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001F /* MonikerHelperProtocol.swift */; };
+		1A0000010000000000000020 /* MonikerHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000020 /* MonikerHelper.swift */; };
+		1A0000010000000000000021 /* HelperXPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000021 /* HelperXPC.swift */; };
 		1A0000010000000000000002 /* MonikerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000002 /* MonikerApp.swift */; };
 		1A0000010000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000003 /* ContentView.swift */; };
 		1A0000010000000000000004 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000004 /* main.swift */; };
@@ -24,6 +31,7 @@
 		1A0000010000000000000015 /* EDIDParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000015 /* EDIDParserTests.swift */; };
 		1A0000010000000000000016 /* EDIDNamePatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000016 /* EDIDNamePatcherTests.swift */; };
 		1A000001000000000000001A /* DisplayEnumeratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001A /* DisplayEnumeratorTests.swift */; };
+		1A0000010000000000000022 /* HelperClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000022 /* HelperClientTests.swift */; };
 		1A0000010000000000000007 /* MonikerCLITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000007 /* MonikerCLITests.swift */; };
 		1A0000010000000000000008 /* MonikerAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000008 /* MonikerAppTests.swift */; };
 		1A0000010000000000000009 /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
@@ -63,6 +71,13 @@
 		2A0000010000000000000017 /* DisplayDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayDescriptor.swift; sourceTree = "<group>"; };
 		2A0000010000000000000018 /* DisplayMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayMetadata.swift; sourceTree = "<group>"; };
 		2A0000010000000000000019 /* DisplayEnumerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayEnumerator.swift; sourceTree = "<group>"; };
+		2A000001000000000000001B /* HelperRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperRequest.swift; sourceTree = "<group>"; };
+		2A000001000000000000001C /* HelperResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperResponse.swift; sourceTree = "<group>"; };
+		2A000001000000000000001D /* HelperClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperClient.swift; sourceTree = "<group>"; };
+		2A000001000000000000001E /* HelperInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperInstaller.swift; sourceTree = "<group>"; };
+		2A000001000000000000001F /* MonikerHelperProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerHelperProtocol.swift; sourceTree = "<group>"; };
+		2A0000010000000000000020 /* MonikerHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerHelper.swift; sourceTree = "<group>"; };
+		2A0000010000000000000021 /* HelperXPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperXPC.swift; sourceTree = "<group>"; };
 		2A0000010000000000000002 /* MonikerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerApp.swift; sourceTree = "<group>"; };
 		2A0000010000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2A0000010000000000000004 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -71,6 +86,7 @@
 		2A0000010000000000000015 /* EDIDParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDParserTests.swift; sourceTree = "<group>"; };
 		2A0000010000000000000016 /* EDIDNamePatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDNamePatcherTests.swift; sourceTree = "<group>"; };
 		2A000001000000000000001A /* DisplayEnumeratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayEnumeratorTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000022 /* HelperClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperClientTests.swift; sourceTree = "<group>"; };
 		2A0000010000000000000007 /* MonikerCLITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerCLITests.swift; sourceTree = "<group>"; };
 		2A0000010000000000000008 /* MonikerAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerAppTests.swift; sourceTree = "<group>"; };
 		3A0000010000000000000001 /* MonikerCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MonikerCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -196,6 +212,7 @@
 				4A000001000000000000000D /* EDID */,
 				4A000001000000000000000E /* Models */,
 				4A000001000000000000000F /* Display */,
+				4A0000010000000000000010 /* Helper */,
 			);
 			path = MonikerCore;
 			sourceTree = "<group>";
@@ -217,7 +234,12 @@
 		};
 		4A0000010000000000000009 /* MonikerHelper */ = {
 			isa = PBXGroup;
-			children = (2A0000010000000000000005 /* main.swift */);
+			children = (
+				2A0000010000000000000005 /* main.swift */,
+				2A000001000000000000001F /* MonikerHelperProtocol.swift */,
+				2A0000010000000000000020 /* MonikerHelper.swift */,
+				2A0000010000000000000021 /* HelperXPC.swift */,
+			);
 			path = MonikerHelper;
 			sourceTree = "<group>";
 		};
@@ -228,8 +250,20 @@
 				2A0000010000000000000015 /* EDIDParserTests.swift */,
 				2A0000010000000000000016 /* EDIDNamePatcherTests.swift */,
 				2A000001000000000000001A /* DisplayEnumeratorTests.swift */,
+				2A0000010000000000000022 /* HelperClientTests.swift */,
 			);
 			path = MonikerCoreTests;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000010 /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				2A000001000000000000001B /* HelperRequest.swift */,
+				2A000001000000000000001C /* HelperResponse.swift */,
+				2A000001000000000000001D /* HelperClient.swift */,
+				2A000001000000000000001E /* HelperInstaller.swift */,
+			);
+			path = Helper;
 			sourceTree = "<group>";
 		};
 		4A000001000000000000000B /* MonikerCLITests */ = {
@@ -443,6 +477,10 @@
 				1A0000010000000000000017 /* DisplayDescriptor.swift in Sources */,
 				1A0000010000000000000018 /* DisplayMetadata.swift in Sources */,
 				1A0000010000000000000019 /* DisplayEnumerator.swift in Sources */,
+				1A000001000000000000001B /* HelperRequest.swift in Sources */,
+				1A000001000000000000001C /* HelperResponse.swift in Sources */,
+				1A000001000000000000001D /* HelperClient.swift in Sources */,
+				1A000001000000000000001E /* HelperInstaller.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -468,6 +506,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000010000000000000005 /* main.swift in Sources */,
+				1A000001000000000000001F /* MonikerHelperProtocol.swift in Sources */,
+				1A0000010000000000000020 /* MonikerHelper.swift in Sources */,
+				1A0000010000000000000021 /* HelperXPC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -478,6 +519,8 @@
 				1A0000010000000000000006 /* MonikerCoreTests.swift in Sources */,
 				1A0000010000000000000015 /* EDIDParserTests.swift in Sources */,
 				1A0000010000000000000016 /* EDIDNamePatcherTests.swift in Sources */,
+				1A000001000000000000001A /* DisplayEnumeratorTests.swift in Sources */,
+				1A0000010000000000000022 /* HelperClientTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

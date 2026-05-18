@@ -1,3 +1,5 @@
 import Foundation
 
-print("MonikerHelper")
+let helper = HelperXPC()
+helper.resume()
+RunLoop.current.run()
