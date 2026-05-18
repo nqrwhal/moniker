@@ -8,11 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		1A0000010000000000000001 /* MonikerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000001 /* MonikerCore.swift */; };
+		1A0000010000000000000010 /* EDIDBlob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000010 /* EDIDBlob.swift */; };
+		1A0000010000000000000011 /* EDIDParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000011 /* EDIDParser.swift */; };
+		1A0000010000000000000012 /* EDIDNamePatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000012 /* EDIDNamePatcher.swift */; };
+		1A0000010000000000000013 /* EDIDValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000013 /* EDIDValidator.swift */; };
+		1A0000010000000000000014 /* DisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000014 /* DisplayInfo.swift */; };
 		1A0000010000000000000002 /* MonikerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000002 /* MonikerApp.swift */; };
 		1A0000010000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000003 /* ContentView.swift */; };
 		1A0000010000000000000004 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000004 /* main.swift */; };
 		1A0000010000000000000005 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000005 /* main.swift */; };
 		1A0000010000000000000006 /* MonikerCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000006 /* MonikerCoreTests.swift */; };
+		1A0000010000000000000015 /* EDIDParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000015 /* EDIDParserTests.swift */; };
+		1A0000010000000000000016 /* EDIDNamePatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000016 /* EDIDNamePatcherTests.swift */; };
 		1A0000010000000000000007 /* MonikerCLITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000007 /* MonikerCLITests.swift */; };
 		1A0000010000000000000008 /* MonikerAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000008 /* MonikerAppTests.swift */; };
 		1A0000010000000000000009 /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
@@ -43,14 +50,21 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		2A0000010000000000000001 /* MonikerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerCore/MonikerCore.swift; sourceTree = "<group>"; };
-		2A0000010000000000000002 /* MonikerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerApp/MonikerApp.swift; sourceTree = "<group>"; };
-		2A0000010000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerApp/ContentView.swift; sourceTree = "<group>"; };
-		2A0000010000000000000004 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerCLI/main.swift; sourceTree = "<group>"; };
-		2A0000010000000000000005 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MonikerHelper/main.swift; sourceTree = "<group>"; };
-		2A0000010000000000000006 /* MonikerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerCoreTests/MonikerCoreTests.swift; sourceTree = "<group>"; };
-		2A0000010000000000000007 /* MonikerCLITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerCLITests/MonikerCLITests.swift; sourceTree = "<group>"; };
-		2A0000010000000000000008 /* MonikerAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MonikerAppTests/MonikerAppTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000001 /* MonikerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerCore.swift; sourceTree = "<group>"; };
+		2A0000010000000000000010 /* EDIDBlob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDBlob.swift; sourceTree = "<group>"; };
+		2A0000010000000000000011 /* EDIDParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDParser.swift; sourceTree = "<group>"; };
+		2A0000010000000000000012 /* EDIDNamePatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDNamePatcher.swift; sourceTree = "<group>"; };
+		2A0000010000000000000013 /* EDIDValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDValidator.swift; sourceTree = "<group>"; };
+		2A0000010000000000000014 /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
+		2A0000010000000000000002 /* MonikerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerApp.swift; sourceTree = "<group>"; };
+		2A0000010000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2A0000010000000000000004 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		2A0000010000000000000005 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		2A0000010000000000000006 /* MonikerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerCoreTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000015 /* EDIDParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDParserTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000016 /* EDIDNamePatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDNamePatcherTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000007 /* MonikerCLITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerCLITests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000008 /* MonikerAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerAppTests.swift; sourceTree = "<group>"; };
 		3A0000010000000000000001 /* MonikerCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MonikerCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A0000010000000000000002 /* Moniker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Moniker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A0000010000000000000003 /* moniker */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = moniker; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -169,7 +183,11 @@
 		};
 		4A0000010000000000000006 /* MonikerCore */ = {
 			isa = PBXGroup;
-			children = (2A0000010000000000000001 /* MonikerCore.swift */);
+			children = (
+				2A0000010000000000000001 /* MonikerCore.swift */,
+				4A000001000000000000000D /* EDID */,
+				4A000001000000000000000E /* Models */,
+			);
 			path = MonikerCore;
 			sourceTree = "<group>";
 		};
@@ -196,7 +214,11 @@
 		};
 		4A000001000000000000000A /* MonikerCoreTests */ = {
 			isa = PBXGroup;
-			children = (2A0000010000000000000006 /* MonikerCoreTests.swift */);
+			children = (
+				2A0000010000000000000006 /* MonikerCoreTests.swift */,
+				2A0000010000000000000015 /* EDIDParserTests.swift */,
+				2A0000010000000000000016 /* EDIDNamePatcherTests.swift */,
+			);
 			path = MonikerCoreTests;
 			sourceTree = "<group>";
 		};
@@ -210,6 +232,25 @@
 			isa = PBXGroup;
 			children = (2A0000010000000000000008 /* MonikerAppTests.swift */);
 			path = MonikerAppTests;
+			sourceTree = "<group>";
+		};
+		4A000001000000000000000D /* EDID */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000010000000000000010 /* EDIDBlob.swift */,
+				2A0000010000000000000011 /* EDIDParser.swift */,
+				2A0000010000000000000012 /* EDIDNamePatcher.swift */,
+				2A0000010000000000000013 /* EDIDValidator.swift */,
+			);
+			path = EDID;
+			sourceTree = "<group>";
+		};
+		4A000001000000000000000E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000010000000000000014 /* DisplayInfo.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -374,6 +415,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000010000000000000001 /* MonikerCore.swift in Sources */,
+				1A0000010000000000000010 /* EDIDBlob.swift in Sources */,
+				1A0000010000000000000011 /* EDIDParser.swift in Sources */,
+				1A0000010000000000000012 /* EDIDNamePatcher.swift in Sources */,
+				1A0000010000000000000013 /* EDIDValidator.swift in Sources */,
+				1A0000010000000000000014 /* DisplayInfo.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -407,6 +453,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000010000000000000006 /* MonikerCoreTests.swift in Sources */,
+				1A0000010000000000000015 /* EDIDParserTests.swift in Sources */,
+				1A0000010000000000000016 /* EDIDNamePatcherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,6 +518,7 @@
 				DEFINES_MODULE = YES;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
@@ -483,6 +532,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
@@ -498,6 +548,7 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleName = Moniker;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
 				PRODUCT_NAME = Moniker;
 				SWIFT_VERSION = 6.0;
@@ -512,6 +563,7 @@
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleName = Moniker;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
 				PRODUCT_NAME = Moniker;
 				SWIFT_VERSION = 6.0;
@@ -526,6 +578,7 @@
 				DEFINES_MODULE = YES;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
 				PRODUCT_NAME = moniker;
 				SWIFT_VERSION = 6.0;
@@ -539,6 +592,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
 				PRODUCT_NAME = moniker;
 				SWIFT_VERSION = 6.0;
@@ -553,6 +607,7 @@
 				DEFINES_MODULE = YES;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.helper;
 				PRODUCT_NAME = MonikerHelper;
 				SWIFT_VERSION = 6.0;
@@ -566,6 +621,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.helper;
 				PRODUCT_NAME = MonikerHelper;
 				SWIFT_VERSION = 6.0;
@@ -577,6 +633,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core.tests;
 				PRODUCT_NAME = MonikerCoreTests;
 				SWIFT_VERSION = 6.0;
@@ -588,6 +645,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core.tests;
 				PRODUCT_NAME = MonikerCoreTests;
 				SWIFT_VERSION = 6.0;
@@ -599,6 +657,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli.tests;
 				PRODUCT_NAME = MonikerCLITests;
 				SWIFT_VERSION = 6.0;
@@ -610,6 +669,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli.tests;
 				PRODUCT_NAME = MonikerCLITests;
 				SWIFT_VERSION = 6.0;
@@ -621,6 +681,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app.tests;
 				PRODUCT_NAME = MonikerAppTests;
 				SWIFT_VERSION = 6.0;
@@ -632,6 +693,7 @@
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app.tests;
 				PRODUCT_NAME = MonikerAppTests;
 				SWIFT_VERSION = 6.0;
