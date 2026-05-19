@@ -1,0 +1,36 @@
+# Swift
+.build/
+.swiftpm/
+default.profraw
+*.profraw
+
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserdatad
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+
+# Files that might contain sensitive info
+.env
+.env.*
+
+# Internal project management
+.codex/
+docs/

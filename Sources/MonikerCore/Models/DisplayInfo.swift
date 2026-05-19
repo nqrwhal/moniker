@@ -1,11 +1,13 @@
 import Foundation
 
-public struct DisplayInfo: Identifiable, Equatable, Codable {
+public struct DisplayInfo: Identifiable, Equatable, Codable, Sendable {
     public let id: String
     public var currentName: String
     public var targetName: String
     public var vendorName: String?
     public var modelName: String?
+    public var vendorID: UInt32?
+    public var productID: UInt32?
     public var serialNumber: String?
     public var resolution: String?
     public var refreshRateHz: Double?
@@ -18,6 +20,8 @@ public struct DisplayInfo: Identifiable, Equatable, Codable {
         targetName: String,
         vendorName: String? = nil,
         modelName: String? = nil,
+        vendorID: UInt32? = nil,
+        productID: UInt32? = nil,
         serialNumber: String? = nil,
         resolution: String? = nil,
         refreshRateHz: Double? = nil,
@@ -29,20 +33,13 @@ public struct DisplayInfo: Identifiable, Equatable, Codable {
         self.targetName = targetName
         self.vendorName = vendorName
         self.modelName = modelName
+        self.vendorID = vendorID
+        self.productID = productID
         self.serialNumber = serialNumber
         self.resolution = resolution
         self.refreshRateHz = refreshRateHz
         self.connectionType = connectionType
         self.edid = edid
-    }
-
-    public var displayLabel: String {
-        let vendor = Self.normalizedComponent(vendorName)
-        let model = Self.normalizedComponent(modelName)
-        if let vendor, let model { return "\(vendor) \(model)" }
-        if let vendor { return vendor }
-        if let model { return model }
-        return Self.normalizedComponent(currentName) ?? "Display"
     }
 
     public static func stableDisplayLabel(
@@ -52,17 +49,61 @@ public struct DisplayInfo: Identifiable, Equatable, Codable {
     ) -> String {
         let vendor = normalizedComponent(vendorName)
         let model = normalizedComponent(modelName)
-        if let vendor, let model { return "\(vendor) \(model)" }
-        if let vendor { return vendor }
-        if let model { return model }
-        return normalizedComponent(currentName) ?? "Display"
+
+        if let vendor, let model {
+            return "\(vendor) \(model)"
+        } else if let model {
+            return model
+        } else if let vendor {
+            return "\(vendor) Display"
+        } else {
+            return normalizedComponent(currentName) ?? "Display"
+        }
     }
 
-    static func normalizedComponent(_ value: String?) -> String? {
+    public var displayLabel: String {
+        Self.stableDisplayLabel(
+            vendorName: vendorName,
+            modelName: modelName,
+            currentName: currentName
+        )
+    }
+
+    public var hasPendingRename: Bool {
+        Self.normalizedComponent(currentName) != Self.normalizedComponent(targetName)
+    }
+
+    public static func normalizedComponent(_ value: String?) -> String? {
         guard let value else { return nil }
+        
+        // Resolve common vendor codes
+        if value.count == 3, let resolved = vendorMap[value.uppercased()] {
+            return resolved
+        }
+
         let collapsed = value
             .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         return collapsed.isEmpty ? nil : collapsed
     }
+
+    private static let vendorMap: [String: String] = [
+        "APP": "Apple",
+        "SAM": "Samsung",
+        "DEL": "Dell",
+        "LGD": "LG Display",
+        "GSM": "LG",
+        "BNQ": "BenQ",
+        "ACR": "Acer",
+        "ASU": "ASUS",
+        "HWP": "HP",
+        "HPN": "HP",
+        "LEN": "Lenovo",
+        "MSI": "MSI",
+        "NEC": "NEC",
+        "PHL": "Philips",
+        "SNY": "Sony",
+        "VIE": "ViewSonic",
+        "VSC": "ViewSonic",
+    ]
 }

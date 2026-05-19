@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HelperResponse: Codable, Equatable {
+public struct HelperResponse: Codable, Equatable, Sendable {
     public let success: Bool
     public let message: String?
 

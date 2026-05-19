@@ -16,6 +16,7 @@
 		1A0000010000000000000017 /* DisplayDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000017 /* DisplayDescriptor.swift */; };
 		1A0000010000000000000018 /* DisplayMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000018 /* DisplayMetadata.swift */; };
 		1A0000010000000000000019 /* DisplayEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000019 /* DisplayEnumerator.swift */; };
+		1A0000010000000000000023 /* DisplaySummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000023 /* DisplaySummary.swift */; };
 		1A000001000000000000001B /* HelperRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001B /* HelperRequest.swift */; };
 		1A000001000000000000001C /* HelperResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001C /* HelperResponse.swift */; };
 		1A000001000000000000001D /* HelperClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000001D /* HelperClient.swift */; };
@@ -71,6 +72,7 @@
 		2A0000010000000000000017 /* DisplayDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayDescriptor.swift; sourceTree = "<group>"; };
 		2A0000010000000000000018 /* DisplayMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayMetadata.swift; sourceTree = "<group>"; };
 		2A0000010000000000000019 /* DisplayEnumerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayEnumerator.swift; sourceTree = "<group>"; };
+		2A0000010000000000000023 /* DisplaySummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySummary.swift; sourceTree = "<group>"; };
 		2A000001000000000000001B /* HelperRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperRequest.swift; sourceTree = "<group>"; };
 		2A000001000000000000001C /* HelperResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperResponse.swift; sourceTree = "<group>"; };
 		2A000001000000000000001D /* HelperClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperClient.swift; sourceTree = "<group>"; };
@@ -109,6 +111,16 @@
 		7A0000010000000000000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000009 /* MonikerCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A0000010000000000000002 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
 			files = (
 				1A0000010000000000000009 /* MonikerCore.framework in Frameworks */,
 			);
@@ -303,6 +315,7 @@
 				2A0000010000000000000017 /* DisplayDescriptor.swift */,
 				2A0000010000000000000018 /* DisplayMetadata.swift */,
 				2A0000010000000000000019 /* DisplayEnumerator.swift */,
+				2A0000010000000000000023 /* DisplaySummary.swift */,
 			);
 			path = Display;
 			sourceTree = "<group>";
@@ -331,6 +344,7 @@
 			buildConfigurationList = 9A0000010000000000000003 /* Build configuration list for PBXNativeTarget "Moniker" */;
 			buildPhases = (
 				7A0000010000000000000002 /* Frameworks */,
+				8A0000010000000000000002 /* Embed Frameworks */,
 				8A0000020000000000000002 /* Sources */,
 			);
 			buildRules = (
@@ -477,6 +491,7 @@
 				1A0000010000000000000017 /* DisplayDescriptor.swift in Sources */,
 				1A0000010000000000000018 /* DisplayMetadata.swift in Sources */,
 				1A0000010000000000000019 /* DisplayEnumerator.swift in Sources */,
+				1A0000010000000000000023 /* DisplaySummary.swift in Sources */,
 				1A000001000000000000001B /* HelperRequest.swift in Sources */,
 				1A000001000000000000001C /* HelperResponse.swift in Sources */,
 				1A000001000000000000001D /* HelperClient.swift in Sources */,
@@ -585,8 +600,10 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				INSTALL_PATH = "@rpath";
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = NO;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
@@ -599,8 +616,10 @@
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				INSTALL_PATH = "@rpath";
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = NO;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
@@ -614,6 +633,10 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleName = Moniker;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
 				PRODUCT_NAME = Moniker;
@@ -629,6 +652,10 @@
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleName = Moniker;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.app;
 				PRODUCT_NAME = Moniker;
@@ -645,6 +672,12 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@loader_path",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
 				PRODUCT_NAME = moniker;
 				SWIFT_VERSION = 6.0;
@@ -659,6 +692,12 @@
 				DEFINES_MODULE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@loader_path",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.moniker.cli;
 				PRODUCT_NAME = moniker;
 				SWIFT_VERSION = 6.0;

@@ -30,6 +30,14 @@ final class DisplayEnumeratorTests: XCTestCase {
         XCTAssertEqual(info.displayLabel, "Studio Display")
     }
 
+    func testDisplayInfoDetectsPendingRenameAfterTrimmingWhitespace() {
+        var info = DisplayInfo(id: "1", currentName: "Main Studio Display", targetName: " Main Studio Display ")
+        XCTAssertFalse(info.hasPendingRename)
+
+        info.targetName = "Production Display"
+        XCTAssertTrue(info.hasPendingRename)
+    }
+
     func testDescriptorAdapterUsesSharedModel() {
         let info = DisplayInfo(
             id: "1234-5678-9012",
@@ -48,5 +56,27 @@ final class DisplayEnumeratorTests: XCTestCase {
         XCTAssertEqual(descriptor.label, "Vendor Model")
         XCTAssertEqual(descriptor.currentName, "Display")
         XCTAssertEqual(descriptor.serialNumber, "ABC123")
+    }
+
+    func testDisplaySummaryFormatsConsistentDetails() {
+        let info = DisplayInfo(
+            id: "42",
+            currentName: "Studio Display",
+            targetName: "My Studio",
+            vendorName: "Apple",
+            modelName: "Studio Display",
+            serialNumber: "XYZ",
+            resolution: "5120 x 2880",
+            refreshRateHz: 60,
+            connectionType: "Thunderbolt",
+            edid: nil
+        )
+
+        let summary = DisplaySummary(info: info)
+
+        XCTAssertEqual(summary.headline, "Apple Studio Display")
+        XCTAssertTrue(summary.detailText.contains("ID: 42"))
+        XCTAssertTrue(summary.detailText.contains("Target: My Studio"))
+        XCTAssertTrue(summary.detailText.contains("Connection: Thunderbolt"))
     }
 }
