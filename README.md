@@ -7,7 +7,7 @@ Moniker is a utility for macOS that allows you to rename your external displays.
 ## Features
 
 - **GUI & CLI**: Easy-to-use desktop app and a powerful command-line interface.
-- **Privileged Helper**: Securely handles system-level file modifications.
+- **Administrator Authorization**: Uses the standard macOS administrator prompt for system-level file modifications.
 - **EDID Parsing**: Automatically extracts display metadata to generate correct overrides.
 - **Safety First**: Supports backing up and restoring original display configurations.
 
@@ -20,7 +20,7 @@ Moniker is a utility for macOS that allows you to rename your external displays.
 
 ```bash
 # Clone the repository
-git clone https://github.com/user/Moniker.git
+git clone https://github.com/nqrwhal/moniker.git
 cd Moniker
 
 # Build the app and CLI
@@ -39,12 +39,12 @@ The build artifacts will be located in `.build/DerivedData/Build/Products/`.
 moniker list
 
 # Rename a display
-moniker rename "DISPLAY_ID" "New Name"
+moniker rename "DISPLAY_ID" --name "New Name"
 ```
 
 ## Security
 
-Moniker uses a privileged helper tool to write to system directories. The helper communicates over XPC and validates requests using JSON-encoded structures. For production use, ensure the app and helper are properly signed and notarized.
+Moniker requests administrator authorization through the standard macOS security prompt before writing display overrides. Override files are generated locally and installed with root ownership and read-only permissions for non-administrator users.
 
 ## License
 

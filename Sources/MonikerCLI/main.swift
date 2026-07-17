@@ -33,13 +33,18 @@ func run(_ command: CLICommand) throws {
         if affectedIDs.count > 1 {
             throw CLIError.duplicateDisplayIdentity(affectedIDs)
         }
+        guard let numericDisplayID = UInt32(display.id) else {
+            throw CLIError.invalidDisplayID(display.id)
+        }
 
-        let request = HelperRequest.installOverride(
-            displayID: displayID,
+        let response = try AdminDisplayOverrideInstaller.install(
             displayOverride: displayOverride,
             backupPath: backupPath(for: displayOverride)
         )
-        let response = try HelperClient.send(request)
+        if !response.success {
+            throw CLIError.installFailed(response.message ?? "failed to install display override")
+        }
+        try DisplayReconnector.reconnect(displayID: numericDisplayID)
         print(response.message ?? "Override installed.")
     case .list:
         let displays = try DisplayEnumerator.enumerate()
@@ -110,6 +115,8 @@ func printUsage() {
 enum CLIError: Error, CustomStringConvertible {
     case displayNotFound(String)
     case duplicateDisplayIdentity([String])
+    case installFailed(String)
+    case invalidDisplayID(String)
 
     var description: String {
         switch self {
@@ -117,6 +124,10 @@ enum CLIError: Error, CustomStringConvertible {
             return "display not found: \(displayID)"
         case let .duplicateDisplayIdentity(displayIDs):
             return "macOS override would affect multiple matching displays: \(displayIDs.joined(separator: ", ")). Use EDID fallback support for per-unit duplicate monitor renames."
+        case let .installFailed(message):
+            return message
+        case let .invalidDisplayID(displayID):
+            return "display ID is not a Core Graphics display ID: \(displayID)"
         }
     }
 }
