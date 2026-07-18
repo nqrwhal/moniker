@@ -3,6 +3,6 @@ import XCTest
 
 final class MonikerCoreTests: XCTestCase {
     func testVersionConstantExists() {
-        XCTAssertEqual(MonikerCore.version, "0.1.0")
+        XCTAssertEqual(MonikerCore.version, "0.1.1")
     }
 }
