@@ -33,4 +33,5 @@ Icon
 
 # Internal project management
 .codex/
+.mimosa/
 docs/

@@ -62,7 +62,16 @@ public struct DisplayInfo: Identifiable, Equatable, Codable, Sendable {
     }
 
     public var displayLabel: String {
-        Self.stableDisplayLabel(
+        // When the model name is the same string as the current name (the common
+        // case since both come from the system screen name), composing
+        // "Vendor Model" would just duplicate it.
+        if
+            let current = Self.normalizedComponent(currentName),
+            let model = Self.normalizedComponent(modelName),
+            current == model {
+            return current
+        }
+        return Self.stableDisplayLabel(
             vendorName: vendorName,
             modelName: modelName,
             currentName: currentName

@@ -64,6 +64,27 @@ public enum AdminDisplayOverrideInstaller {
         return .success("installed override for \(displayOverride.vendorDirectoryName)/\(displayOverride.productFileName)")
     }
 
+    /// Deletes the override file, leaving any other files in the vendor directory
+    /// untouched. Missing destination is success.
+    public static func remove(displayOverride: DisplayOverride) throws -> HelperResponse {
+        let shellScript = removeScript(displayOverride: displayOverride)
+        try runAdministratorScript(shellScript)
+        return .success("removed override for \(displayOverride.vendorDirectoryName)/\(displayOverride.productFileName)")
+    }
+
+    /// Copies the backed-up override back over the live one.
+    public static func restore(
+        displayOverride: DisplayOverride,
+        backupPath: String
+    ) throws -> HelperResponse {
+        let shellScript = restoreScript(
+            displayOverride: displayOverride,
+            backupPath: backupPath
+        )
+        try runAdministratorScript(shellScript)
+        return .success("restored override for \(displayOverride.vendorDirectoryName)/\(displayOverride.productFileName)")
+    }
+
     public static func installScript(
         sourcePath: String,
         displayOverride: DisplayOverride,
@@ -77,7 +98,7 @@ public enum AdminDisplayOverrideInstaller {
             let backupDirectory = URL(fileURLWithPath: backupPath).deletingLastPathComponent().path
             backupCommands = [
                 "if /bin/test -e \(shellQuoted(destinationPath)); then",
-                "  /usr/bin/install -d -m 0755 \(shellQuoted(backupDirectory))",
+                "  /usr/bin/install -d -m 0755 -o \(uid()) -g \(gid()) \(shellQuoted(backupDirectory))",
                 "  /bin/cp \(shellQuoted(destinationPath)) \(shellQuoted(backupPath))",
                 "fi",
             ]
@@ -95,17 +116,60 @@ public enum AdminDisplayOverrideInstaller {
         ]).joined(separator: "\n")
     }
 
+    public static func removeScript(displayOverride: DisplayOverride) -> String {
+        let destinationDirectory = "/Library/Displays/Contents/Resources/Overrides/\(displayOverride.vendorDirectoryName)"
+        let destinationPath = "\(destinationDirectory)/\(displayOverride.productFileName)"
+
+        return ([
+            "if /bin/test -e \(shellQuoted(destinationPath)); then",
+            "/bin/rm \(shellQuoted(destinationPath))",
+            "fi",
+        ]).joined(separator: "\n")
+    }
+
+    public static func restoreScript(
+        displayOverride: DisplayOverride,
+        backupPath: String
+    ) -> String {
+        let destinationDirectory = "/Library/Displays/Contents/Resources/Overrides/\(displayOverride.vendorDirectoryName)"
+        let destinationPath = "\(destinationDirectory)/\(displayOverride.productFileName)"
+
+        return ([
+            "set -e",
+            "/bin/cp \(shellQuoted(backupPath)) \(shellQuoted(destinationPath))",
+            "/bin/chmod 0644 \(shellQuoted(destinationPath))",
+            "/usr/sbin/chown root:wheel \(shellQuoted(destinationPath))",
+        ]).joined(separator: "\n")
+    }
+
+    static func uid() -> UInt32 { getuid() }
+    static func gid() -> UInt32 { getgid() }
+
     static func shellQuoted(_ value: String) -> String {
         "'\(value.replacingOccurrences(of: "'", with: "'\\''"))'"
     }
 
+    /// Runs the shell script as root. Uses the keychain-stored administrator
+    /// password when available (no prompt); falls back to the standard
+    /// administrator prompt otherwise. A stored password that macOS rejects is
+    /// removed and the prompt path retried, so a stale save never wedges
+    /// renames.
     private static func runAdministratorScript(_ shellScript: String) throws {
+        let stored = AdminAuthorization.storedPassword()
+        do {
+            try performAdministratorScript(shellScript, password: stored)
+        } catch let error as InstallerError where stored != nil && isAuthenticationFailure(error) {
+            AdminAuthorization.forget()
+            try performAdministratorScript(shellScript, password: nil)
+        }
+    }
+
+    private static func performAdministratorScript(_ shellScript: String, password: String?) throws {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        process.arguments = [
-            "-e",
-            "do shell script \"\(appleScriptQuoted(shellScript))\" with administrator privileges",
-        ]
+        // No arguments: osascript reads the program from standard input, so the
+        // password never appears in the process argument list.
+        process.standardInput = try appleScriptSource(for: shellScript, password: password)
 
         let errorPipe = Pipe()
         process.standardError = errorPipe
@@ -114,13 +178,30 @@ public enum AdminDisplayOverrideInstaller {
         try process.run()
         process.waitUntilExit()
 
-        guard process.terminationStatus == 0 else {
-            let message = String(
-                data: errorPipe.fileHandleForReading.readDataToEndOfFile(),
-                encoding: .utf8
-            ) ?? ""
-            throw InstallerError.osascriptFailed(message.trimmingCharacters(in: .whitespacesAndNewlines))
-        }
+        guard process.terminationStatus != 0 else { return }
+
+        let message = String(
+            data: errorPipe.fileHandleForReading.readDataToEndOfFile(),
+            encoding: .utf8
+        ) ?? ""
+        throw InstallerError.osascriptFailed(message.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    static func isAuthenticationFailure(_ error: InstallerError) -> Bool {
+        guard case let .osascriptFailed(message) = error else { return false }
+        // osascript reports a wrong administrator password as error -60005.
+        return message.contains("-60005") || message.contains("administrator user name or password was incorrect")
+    }
+
+    /// The AppleScript program, fed to osascript on stdin.
+    static func appleScriptSource(for shellScript: String, password: String?) throws -> FileHandle {
+        let passwordClause = password.map { " password \"\(appleScriptQuoted($0))\"" } ?? ""
+        let source = "do shell script \"\(appleScriptQuoted(shellScript))\"\(passwordClause) with administrator privileges\n"
+
+        let pipe = Pipe()
+        try pipe.fileHandleForWriting.write(contentsOf: Data(source.utf8))
+        pipe.fileHandleForWriting.closeFile()
+        return pipe.fileHandleForReading
     }
 
     private static func appleScriptQuoted(_ value: String) -> String {
@@ -166,7 +247,23 @@ public enum DisplayReconnector {
     public static func reconnect(displayID: CGDirectDisplayID, pauseMicroseconds: useconds_t = 500_000) throws {
         try setDisplay(displayID, enabled: false)
         usleep(pauseMicroseconds)
-        try setDisplay(displayID, enabled: true)
+
+        // A display left disabled is far worse than a failed rename, so retry the
+        // re-enable before surfacing any error.
+        var lastError: Error?
+        for attempt in 0..<3 {
+            do {
+                try setDisplay(displayID, enabled: true)
+                lastError = nil
+                break
+            } catch {
+                lastError = error
+                usleep(pauseMicroseconds << attempt)
+            }
+        }
+        if let lastError {
+            throw lastError
+        }
         usleep(pauseMicroseconds)
     }
 

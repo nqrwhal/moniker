@@ -74,7 +74,9 @@ final class DisplayEnumeratorTests: XCTestCase {
 
         let summary = DisplaySummary(info: info)
 
-        XCTAssertEqual(summary.headline, "Apple Studio Display")
+        // The screen name already equals the model name, so the label must not
+        // compose a redundant "Apple Studio Display" on top of it.
+        XCTAssertEqual(summary.headline, "Studio Display")
         XCTAssertTrue(summary.detailText.contains("ID: 42"))
         XCTAssertTrue(summary.detailText.contains("Target: My Studio"))
         XCTAssertTrue(summary.detailText.contains("Connection: Thunderbolt"))

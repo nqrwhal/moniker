@@ -4,20 +4,31 @@ public enum EDIDNamePatcher {
     public enum PatchError: Error {
         case invalidLength
         case missingProductNameDescriptor
+        case nameTooLong(maxBytes: Int)
     }
+
+    public static let maxNameBytes = 13
 
     public static func patch(_ data: Data, displayName: String) throws -> Data {
         guard data.count >= 128 else { throw PatchError.invalidLength }
 
+        let nameBytes = Array(displayName.utf8)
+        guard nameBytes.count <= maxNameBytes else {
+            throw PatchError.nameTooLong(maxBytes: maxNameBytes)
+        }
+
         var bytes = Array(data.prefix(128))
         var patched = false
-        let nameBytes = Array(displayName.utf8.prefix(13))
-        let field = nameBytes + Array(repeating: 0x20, count: 13 - nameBytes.count)
+
+        // EDID 1.x monitor-name descriptor (tag 0xFC): bytes 5..17 hold the name,
+        // terminated by 0x0A when shorter than the full 13 bytes.
+        var field = nameBytes
+        if field.count < maxNameBytes { field.append(0x0A) }
+        field += Array(repeating: 0x20, count: maxNameBytes - field.count)
 
         for offset in stride(from: 54, to: 126, by: 18) {
             guard bytes[offset] == 0x00, bytes[offset + 1] == 0x00, bytes[offset + 3] == 0xFC else { continue }
             bytes.replaceSubrange((offset + 5)..<(offset + 18), with: field)
-            bytes[offset + 17] = 0x0A
             patched = true
             break
         }

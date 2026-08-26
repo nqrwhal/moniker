@@ -38,6 +38,14 @@
 		1A0000010000000000000009 /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
 		1A000001000000000000000A /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
 		1A000001000000000000000B /* MonikerCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A0000010000000000000001 /* MonikerCore.framework */; };
+		1A000001000000000000000C /* OverrideManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000024 /* OverrideManager.swift */; };
+		1A000001000000000000000D /* AVDeviceInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000025 /* AVDeviceInfo.swift */; };
+		1A000001000000000000000E /* AVDeviceEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000026 /* AVDeviceEnumerator.swift */; };
+		1A000001000000000000000F /* AVDeviceRenamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000027 /* AVDeviceRenamer.swift */; };
+		1A0000010000000000000031 /* AVDeviceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000028 /* AVDeviceTests.swift */; };
+		1A0000010000000000000032 /* OverrideManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0000010000000000000029 /* OverrideManagerTests.swift */; };
+		1A0000010000000000000033 /* AdminAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000002A /* AdminAuthorization.swift */; };
+		1A0000010000000000000034 /* AdminAuthorizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A000001000000000000002B /* AdminAuthorizationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +99,14 @@
 		2A0000010000000000000022 /* HelperClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperClientTests.swift; sourceTree = "<group>"; };
 		2A0000010000000000000007 /* MonikerCLITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerCLITests.swift; sourceTree = "<group>"; };
 		2A0000010000000000000008 /* MonikerAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonikerAppTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000024 /* OverrideManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverrideManager.swift; sourceTree = "<group>"; };
+		2A0000010000000000000025 /* AVDeviceInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVDeviceInfo.swift; sourceTree = "<group>"; };
+		2A0000010000000000000026 /* AVDeviceEnumerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVDeviceEnumerator.swift; sourceTree = "<group>"; };
+		2A0000010000000000000027 /* AVDeviceRenamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVDeviceRenamer.swift; sourceTree = "<group>"; };
+		2A0000010000000000000028 /* AVDeviceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVDeviceTests.swift; sourceTree = "<group>"; };
+		2A0000010000000000000029 /* OverrideManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverrideManagerTests.swift; sourceTree = "<group>"; };
+		2A000001000000000000002A /* AdminAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAuthorization.swift; sourceTree = "<group>"; };
+		2A000001000000000000002B /* AdminAuthorizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAuthorizationTests.swift; sourceTree = "<group>"; };
 		3A0000010000000000000001 /* MonikerCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MonikerCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A0000010000000000000002 /* Moniker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Moniker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A0000010000000000000003 /* moniker */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = moniker; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -225,8 +241,19 @@
 				4A000001000000000000000E /* Models */,
 				4A000001000000000000000F /* Display */,
 				4A0000010000000000000010 /* Helper */,
+				4A0000010000000000000011 /* AVDevices */,
 			);
 			path = MonikerCore;
+			sourceTree = "<group>";
+		};
+		4A0000010000000000000011 /* AVDevices */ = {
+			isa = PBXGroup;
+			children = (
+				2A0000010000000000000025 /* AVDeviceInfo.swift */,
+				2A0000010000000000000026 /* AVDeviceEnumerator.swift */,
+				2A0000010000000000000027 /* AVDeviceRenamer.swift */,
+			);
+			path = AVDevices;
 			sourceTree = "<group>";
 		};
 		4A0000010000000000000007 /* MonikerApp */ = {
@@ -263,6 +290,9 @@
 				2A0000010000000000000016 /* EDIDNamePatcherTests.swift */,
 				2A000001000000000000001A /* DisplayEnumeratorTests.swift */,
 				2A0000010000000000000022 /* HelperClientTests.swift */,
+				2A0000010000000000000028 /* AVDeviceTests.swift */,
+				2A0000010000000000000029 /* OverrideManagerTests.swift */,
+				2A000001000000000000002B /* AdminAuthorizationTests.swift */,
 			);
 			path = MonikerCoreTests;
 			sourceTree = "<group>";
@@ -274,6 +304,7 @@
 				2A000001000000000000001C /* HelperResponse.swift */,
 				2A000001000000000000001D /* HelperClient.swift */,
 				2A000001000000000000001E /* HelperInstaller.swift */,
+				2A000001000000000000002A /* AdminAuthorization.swift */,
 			);
 			path = Helper;
 			sourceTree = "<group>";
@@ -316,6 +347,7 @@
 				2A0000010000000000000018 /* DisplayMetadata.swift */,
 				2A0000010000000000000019 /* DisplayEnumerator.swift */,
 				2A0000010000000000000023 /* DisplaySummary.swift */,
+				2A0000010000000000000024 /* OverrideManager.swift */,
 			);
 			path = Display;
 			sourceTree = "<group>";
@@ -492,10 +524,15 @@
 				1A0000010000000000000018 /* DisplayMetadata.swift in Sources */,
 				1A0000010000000000000019 /* DisplayEnumerator.swift in Sources */,
 				1A0000010000000000000023 /* DisplaySummary.swift in Sources */,
+				1A000001000000000000000C /* OverrideManager.swift in Sources */,
 				1A000001000000000000001B /* HelperRequest.swift in Sources */,
 				1A000001000000000000001C /* HelperResponse.swift in Sources */,
 				1A000001000000000000001D /* HelperClient.swift in Sources */,
 				1A000001000000000000001E /* HelperInstaller.swift in Sources */,
+				1A0000010000000000000033 /* AdminAuthorization.swift in Sources */,
+				1A000001000000000000000D /* AVDeviceInfo.swift in Sources */,
+				1A000001000000000000000E /* AVDeviceEnumerator.swift in Sources */,
+				1A000001000000000000000F /* AVDeviceRenamer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -536,6 +573,9 @@
 				1A0000010000000000000016 /* EDIDNamePatcherTests.swift in Sources */,
 				1A000001000000000000001A /* DisplayEnumeratorTests.swift in Sources */,
 				1A0000010000000000000022 /* HelperClientTests.swift in Sources */,
+				1A0000010000000000000031 /* AVDeviceTests.swift in Sources */,
+				1A0000010000000000000032 /* OverrideManagerTests.swift in Sources */,
+				1A0000010000000000000034 /* AdminAuthorizationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
